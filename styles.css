@@ -2962,7 +2962,7 @@ figure[data-cursor="view"] {
   }
 
   .model-card {
-    flex: 0 0 calc((100% - 1.5 * var(--model-gap)) / 2.5);
+    flex: 0 0 calc((100% - 1.5 * var(--model-gap)) / 1.5);
   }
 
   .model-card:hover {
