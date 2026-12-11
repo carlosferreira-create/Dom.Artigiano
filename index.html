@@ -944,6 +944,10 @@
         if (Math.abs(dx) > 50) navigateLightbox(dx > 0 ? -1 : 1);
       }, {passive: true});
 
+      // ---- 6b) Desktop prev/next button handlers ----
+      prevBtn?.addEventListener('click', () => goToPage(currentPage - 1));
+      nextBtn?.addEventListener('click', () => goToPage(currentPage + 1));
+
       // ---- 6) Responsive switch ----
       function handleResize() {
         const wasDesktop = isDesktop;
