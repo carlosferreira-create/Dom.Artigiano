@@ -2237,11 +2237,7 @@ body.menu-open .menu-toggle__icon i:last-child {
   }
 }
 
-@media (max-width: 640px) {
-  .showroom-slide { grid-template-columns: 1fr; grid-auto-flow: column; grid-auto-columns: 85vw; gap: 16px; padding-bottom: 8px; }
-}
-
-.measure-needs {
+.measure-needs:
   margin-top: 32px;
   padding: 22px 0;
   border-top: 1px solid var(--coffee-18);
@@ -3360,7 +3356,20 @@ figure[data-cursor="view"] {
 /* Responsive */
 @media (max-width: 1024px) { .showroom-slide { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
-  .showroom-slide { grid-template-columns: 1fr; grid-auto-flow: column; grid-auto-columns: 85vw; gap: 16px; padding-bottom: 8px; }
+  .showroom-slide {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    flex: 0 0 100%;
+  }
+  .showroom-card {
+    flex: 0 0 85vw;
+    scroll-snap-align: start;
+  }
   .measure-grid { grid-template-columns: 1fr; }
   .measure-card { grid-template-rows: auto auto; }
 }
