@@ -732,13 +732,41 @@
         </section>
       </div>
     </div>
+  </dialog>
+
+  <!-- =====================================================================
+       LIGHTBOX
+  ====================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
+    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Fechar visualização">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox__arrow lightbox__arrow--prev" type="button" id="lightbox-prev" aria-label="Imagem anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="lightbox__stage">
+      <div class="lightbox__media">
+        <img id="lightbox-img" src="" alt="">
+        <span class="lightbox__tint" id="lightbox-tint" aria-hidden="true"></span>
+        <span class="lightbox__sheen" id="lightbox-sheen" aria-hidden="true"></span>
+      </div>
+      <div class="lightbox__foot">
+        <p id="lightbox-caption"></p>
+        <span class="lightbox__count" id="lightbox-count"></span>
+      </div>
+    </div>
+    <button class="lightbox__arrow lightbox__arrow--next" type="button" id="lightbox-next" aria-label="Próxima imagem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
   <!-- =====================================================================
      SHOWROOM DATA - 40 imagens, ajustável via variáveis abaixo
   ====================================================================== -->
   <script>
     // Dados das imagens do showroom - URLs locais (substitua conforme necessário)
     // Formato: mostra thumbnail na grade, 'data-full' opcional para versão grande no lightbox
-    const showroomImages = [
+    window.showroomImages = [
       { thumb: 'showroom-01.jpg', alt: 'Loafer artesanal em Nobuck Capuccino com solado de couro natural.' },
       { thumb: 'showroom-02.jpg', alt: 'Derby artesanal em Cromo Alemão Preto com solado de couro preto.' },
       { thumb: 'showroom-03.jpg', alt: 'Oxford artesanal em Cromo Alemão New Brown com solado de couro natural.' },
@@ -1014,32 +1042,6 @@
       }
     })();
   </script>
-
-  <!-- =====================================================================
-       LIGHTBOX
-  ====================================================================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
-    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Fechar visualização">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <button class="lightbox__arrow lightbox__arrow--prev" type="button" id="lightbox-prev" aria-label="Imagem anterior">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <div class="lightbox__stage">
-      <div class="lightbox__media">
-        <img id="lightbox-img" src="" alt="">
-        <span class="lightbox__tint" id="lightbox-tint" aria-hidden="true"></span>
-        <span class="lightbox__sheen" id="lightbox-sheen" aria-hidden="true"></span>
-      </div>
-      <div class="lightbox__foot">
-        <p id="lightbox-caption"></p>
-        <span class="lightbox__count" id="lightbox-count"></span>
-      </div>
-    </div>
-    <button class="lightbox__arrow lightbox__arrow--next" type="button" id="lightbox-next" aria-label="Próxima imagem">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-  </div>
 
   <script src="script.js"></script>
 </body>
