@@ -2,20 +2,15 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOM ARTIGIANO — Sapataria artesanal sob medida</title>
   <meta name="description" content="Sapatos artesanais sob medida, criados um a um por um mestre sapateiro italiano. Atendimento online e entrega para todo o Brasil.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <!-- Performance: DNS prefetch e preconnect para mesmo origem (ajuda SW) -->
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+  <link rel="stylesheet" href="styles.css">
   <!-- Preload primeiras 10 imagens do showroom (página 1 desktop) -->
   <link rel="preload" as="image" href="assets/img/showroom-01.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/showroom-02.jpg" fetchpriority="high">
@@ -27,17 +22,6 @@
   <link rel="preload" as="image" href="assets/img/showroom-08.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/showroom-09.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/showroom-10.jpg" fetchpriority="high">
-  <!-- Preload WebP/AVIF das mesmas 10 (se existirem) -->
-  <link rel="preload" as="image" href="assets/img/showroom-01.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-02.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-03.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-04.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-05.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-06.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-07.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-08.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-09.webp" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="assets/img/showroom-10.webp" fetchpriority="high" type="image/webp">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -773,7 +757,7 @@
     </button>
     <div class="lightbox__stage">
       <div class="lightbox__media">
-        <img id="lightbox-img" src="" alt="" width="1200" height="1200">
+        <img id="lightbox-img" src="" alt="">
         <span class="lightbox__tint" id="lightbox-tint" aria-hidden="true"></span>
         <span class="lightbox__sheen" id="lightbox-sheen" aria-hidden="true"></span>
       </div>
@@ -877,13 +861,7 @@
           const isFirstPage = page === 0;
           const loading = isFirstPage ? 'eager' : 'lazy';
           const fetchPriority = isFirstPage ? 'high' : 'auto';
-          // <picture> com fallback WebP/AVIF -> JPG (arquivos precisam existir)
-          const baseName = img.thumb.replace('.jpg', '');
-          card.innerHTML = '<figure class="showroom-card__media"><picture>' +
-            '<source type="image/avif" srcset="assets/img/' + baseName + '.avif">' +
-            '<source type="image/webp" srcset="assets/img/' + baseName + '.webp">' +
-            '<img src="assets/img/' + img.thumb + '" alt="' + img.alt + '" loading="' + loading + '" decoding="async" fetchpriority="' + fetchPriority + '" width="400" height="400">' +
-            '</picture></figure>';
+          card.innerHTML = '<figure class="showroom-card__media"><img src="assets/img/' + img.thumb + '" alt="' + img.alt + '" loading="' + loading + '" decoding="async" fetchpriority="' + fetchPriority + '" width="400" height="400"></figure>';
           card.addEventListener('click', () => openLightbox(i));
           grid.appendChild(card);
         }
@@ -904,13 +882,7 @@
           const isInitial = i < MOBILE_INICIAL;
           const loading = isInitial ? 'eager' : 'lazy';
           const fetchPriority = isInitial ? 'high' : 'auto';
-          // <picture> com fallback WebP/AVIF -> JPG (arquivos precisam existir)
-          const baseName = img.thumb.replace('.jpg', '');
-          card.innerHTML = '<figure class="showroom-card__media"><picture>' +
-            '<source type="image/avif" srcset="assets/img/' + baseName + '.avif">' +
-            '<source type="image/webp" srcset="assets/img/' + baseName + '.webp">' +
-            '<img src="assets/img/' + img.thumb + '" alt="' + img.alt + '" loading="' + loading + '" decoding="async" fetchpriority="' + fetchPriority + '" width="400" height="400">' +
-            '</picture></figure>';
+          card.innerHTML = '<figure class="showroom-card__media"><img src="assets/img/' + img.thumb + '" alt="' + img.alt + '" loading="' + loading + '" decoding="async" fetchpriority="' + fetchPriority + '" width="400" height="400"></figure>';
           card.addEventListener('click', () => openLightbox(i));
           grid.appendChild(card);
         }
@@ -942,30 +914,6 @@
         updateDots();
         updateCounterDesktop();
         updateNavButtons();
-        prefetchAdjacentPages();
-      }
-
-      // Pré-carregar imagens das páginas adjacentes (anterior/próxima)
-      function prefetchAdjacentPages() {
-        const prevPage = (paginaAtual - 1 + totalPages) % totalPages;
-        const nextPage = (paginaAtual + 1) % totalPages;
-        [prevPage, nextPage].forEach(function(page) {
-          const start = page * DESKTOP_POR_PAGINA;
-          const end = Math.min(start + DESKTOP_POR_PAGINA, total);
-          for (let i = start; i < end; i++) {
-            const baseName = window.showroomImages[i].thumb.replace('.jpg', '');
-            // Prefetch JPG (fallback) + WebP/AVIF se existirem
-            ['assets/img/' + window.showroomImages[i].thumb,
-             'assets/img/' + baseName + '.webp',
-             'assets/img/' + baseName + '.avif'].forEach(function(url) {
-              const link = document.createElement('link');
-              link.rel = 'prefetch';
-              link.href = url;
-              link.as = 'image';
-              document.head.appendChild(link);
-            });
-          }
-        });
       }
 
       function updateNavButtons() {
@@ -1112,27 +1060,11 @@
         updateNavButtons();
         updateCounterDesktop();
         loadMoreBtn.hidden = true;
-        prefetchAdjacentPages();
       } else {
         buildMobile();
         nav.style.display = 'none';
       }
     })();
-  </script>
-
-  <!-- Service Worker Registration -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js')
-          .then(function(reg) {
-            console.log('SW registered:', reg.scope);
-            // Verificar atualizações a cada 30 min
-            setInterval(() => reg.update(), 30 * 60 * 1000);
-          })
-          .catch(function(err) { console.log('SW registration failed:', err); });
-      });
-    }
   </script>
 
   <script src="script.js"></script>
