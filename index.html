@@ -845,7 +845,7 @@
       }
 
       // ---- 3) Desktop pagination ----
-      let currentPage = 0;
+      let paginaAtual = 0;
       const totalPages = Math.ceil(total / DESKTOP_POR_PAGINA);
 
       function updateDots() {
@@ -854,7 +854,7 @@
         dotsContainer.innerHTML = '';
         for (let i = 0; i < totalPages; i++) {
           const btn = document.createElement('button');
-          btn.className = 'showroom-dot' + (i === currentPage ? ' is-active' : '');
+          btn.className = 'showroom-dot' + (i === paginaAtual ? ' is-active' : '');
           btn.setAttribute('aria-label', 'Página ' + (i + 1));
           btn.addEventListener('click', () => goToPage(i));
           dotsContainer.appendChild(btn);
@@ -862,24 +862,22 @@
       }
 
       function goToPage(i) {
-        currentPage = (i + totalPages) % totalPages;
-        buildDesktopPage(currentPage);
+        paginaAtual = (i + totalPages) % totalPages;
+        buildDesktopPage(paginaAtual);
         updateDots();
-        updateNavButtons();
         updateCounterDesktop();
+        updateNavButtons();
       }
 
       function updateNavButtons() {
-        const prevBtn = carousel.querySelector('.showroom-btn--prev');
-        const nextBtn = carousel.querySelector('.showroom-btn--next');
-        if (prevBtn) prevBtn.disabled = currentPage === 0;
-        if (nextBtn) nextBtn.disabled = currentPage === totalPages - 1;
+        if (prevBtn) prevBtn.disabled = paginaAtual === 0;
+        if (nextBtn) nextBtn.disabled = paginaAtual === totalPages - 1;
       }
 
       function updateCounterDesktop() {
         if (counterEl) {
-          const start = currentPage * DESKTOP_POR_PAGINA + 1;
-          const end = Math.min((currentPage + 1) * DESKTOP_POR_PAGINA, total);
+          const start = paginaAtual * DESKTOP_POR_PAGINA + 1;
+          const end = Math.min((paginaAtual + 1) * DESKTOP_POR_PAGINA, total);
           counterEl.textContent = 'Exibindo ' + start + '–' + end + ' de ' + total;
         }
       }
@@ -944,9 +942,32 @@
         if (Math.abs(dx) > 50) navigateLightbox(dx > 0 ? -1 : 1);
       }, {passive: true});
 
-      // ---- 6b) Desktop prev/next button handlers ----
-      prevBtn?.addEventListener('click', () => goToPage(currentPage - 1));
-      nextBtn?.addEventListener('click', () => goToPage(currentPage + 1));
+      // ---- 6b) Desktop prev/next button elements ---
+      const prevBtn = document.querySelector('.showroom-btn--prev');
+      const nextBtn = document.querySelector('.showroom-btn--next');
+
+      // ---- 6c) Desktop prev/next button handlers ----
+      function handlePrevClick() {
+        if (paginaAtual > 0) {
+          paginaAtual--;
+          buildDesktopPage(paginaAtual);
+          updateDots();
+          updateCounterDesktop();
+          updateNavButtons();
+        }
+      }
+      function handleNextClick() {
+        if (paginaAtual < totalPages - 1) {
+          paginaAtual++;
+          buildDesktopPage(paginaAtual);
+          updateDots();
+          updateCounterDesktop();
+          updateNavButtons();
+        }
+      }
+
+      prevBtn?.addEventListener('click', handlePrevClick);
+      nextBtn?.addEventListener('click', handleNextClick);
 
       // ---- 6) Responsive switch ----
       function handleResize() {
@@ -954,7 +975,7 @@
         isDesktop = window.innerWidth > 640;
         if (wasDesktop !== isDesktop) {
           if (isDesktop) {
-            currentPage = 0;
+            paginaAtual = 0;
             buildDesktopPage(0);
             nav.style.display = 'flex';
             loadMoreBtn.hidden = true;
