@@ -3361,6 +3361,10 @@ figure[data-cursor="view"] {
   transition: transform 0.2s var(--ease);
 }
 .showroom-card:hover { transform: scale(1.02); }
+.showroom-card__media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
 .showroom-card img {
   width: 100%;
   height: 100%;
@@ -3378,7 +3382,7 @@ figure[data-cursor="view"] {
     margin-bottom: 24px;
   }
   .showroom-card { aspect-ratio: 1 / 1; }
-  .showroom-card img { width: 100%; height: 100%; object-fit: cover; }
+  .showroom-card img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
 
   /* Botão "Ver mais" - centralizado, só mobile */
   .showroom-loadmore {
