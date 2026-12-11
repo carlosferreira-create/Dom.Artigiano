@@ -990,12 +990,23 @@
     }
     window.addEventListener('resize', handleResize);
 
+    // ---- Trigger reveal animation after grid builds ----
+    function triggerReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach((el, i) => {
+        el.style.transitionDelay = `${i * 0.05}s`;
+        el.classList.add('is-visible');
+      });
+    }
+
     // ---- Initial ----
     if (isDesktop) {
       updateDesktop();
+      triggerReveal();
       loadMoreBtn.hidden = true;
     } else {
       updateMobile();
+      triggerReveal();
       nav.style.display = 'none';
     }
   })();
