@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E3DACC"/>
+      <stop offset=".54" stop-color="#C9BCAA"/>
+      <stop offset="1" stop-color="#E3DACC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".28" cy=".2" r=".9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#111111" stop-opacity="0"/>
+      <stop offset="1" stop-color="#111111" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".36"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="softSmall" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="mono" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    
+  </defs>
+  <g filter="url(#mono)">
+  <rect width="1600" height="2000" fill="url(#bg)"/>
+  <rect width="1600" height="2000" fill="url(#glow)"/>
+  <rect x="0" y="1240" width="1600" height="760" fill="#B7A994" opacity=".28"/>
+<rect x="0" y="1240" width="1600" height="5" fill="#6D5D4A" opacity=".35"/>
+<ellipse cx="840" cy="1350" rx="560" ry="110" fill="#5E5244" opacity=".14" filter="url(#soft)"/>
+<g transform="translate(330 1020) rotate(-4) scale(1.15)" opacity="1"><ellipse cx="430" cy="390" rx="330" ry="25" fill="#1A1714" opacity=".16" filter="url(#soft)"/><path d="M128 346 C121 330 123 306 134 284 C147 258 170 239 198 234 C222 230 243 241 258 254 C281 273 305 286 338 296 C398 315 466 318 529 324 C600 330 675 337 716 348 C724 350 728 357 724 361 L716 366 L150 366 C139 364 131 357 128 346 Z" fill="#6E655B"/><path d="M149 286 C161 268 181 255 202 251 C220 248 236 257 246 269 C228 280 203 292 177 303 C163 300 154 294 149 286 Z" fill="#443E37" opacity=".72"/><path d="M115 342 C155 353 221 358 310 361 C450 366 604 362 715 352 C739 350 752 356 750 365 C748 374 731 380 706 382 C552 392 291 388 159 380 C126 378 110 366 110 355 C110 347 112 341 115 342 Z" fill="#3D3731"/><path d="M128 344 C230 355 514 359 734 344" fill="none" stroke="#443E37" stroke-opacity=".34" stroke-width="2"/><path d="M143 327 C156 289 173 265 197 251" fill="none" stroke="#443E37" stroke-opacity=".35" stroke-width="2"/><path d="M273 265 L350 296 M291 258 L368 286 M310 274 L388 302 M330 288 L406 310" stroke="#443E37" stroke-width="3.5" stroke-linecap="round" opacity=".8"/><path d="M588 330 C618 334 650 337 674 342" fill="none" stroke="#443E37" stroke-width="2" opacity=".4"/><path d="M591 331 C620 347 668 355 714 350" fill="none" stroke="#443E37" stroke-width="1.4" opacity=".26"/></g>
+<g transform="translate(1090 350)" opacity=".75">
+  <path d="M0 490 C40 300 95 150 200 40 C282 -46 390 -18 405 92 C420 210 336 300 280 390 C224 480 234 600 166 680 C100 758 -12 698 -4 590 C0 544 0 518 0 490 Z" fill="#8D8171"/>
+  <path d="M35 486 C66 332 122 200 208 92 C260 24 326 20 350 70 C378 128 324 222 260 310 C196 398 174 484 128 570" fill="none" stroke="#5E5448" stroke-width="3" opacity=".45"/>
+  <path d="M273 510 L417 565" stroke="#4B4238" stroke-width="12" stroke-linecap="round"/>
+  <path d="M381 545 L484 610" stroke="#9F907B" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(180 250)" fill="none" stroke="#5C5145" stroke-width="3" opacity=".55">
+  <path d="M0 690 L190 540 L310 690"/>
+  <circle cx="90" cy="610" r="42"/>
+  <circle cx="90" cy="610" r="20"/>
+  <path d="M187 566 L248 493 M206 584 L267 511"/>
+  <path d="M270 535 C360 490 430 500 480 540"/>
+</g>
+<g transform="translate(520 240)" opacity=".38">
+  <rect x="0" y="70" width="260" height="16" rx="8" fill="#4E463D"/>
+  <rect x="24" y="86" width="12" height="150" rx="6" fill="#4E463D"/>
+  <rect x="224" y="86" width="12" height="150" rx="6" fill="#4E463D"/>
+  <path d="M130 0 L150 94 L110 94 Z" fill="#4E463D"/>
+  <ellipse cx="130" cy="94" rx="70" ry="18" fill="#6E6254"/>
+</g>
+<g opacity=".4" fill="#6A5C4B">
+  <circle cx="1320" cy="1240" r="58"/>
+  <circle cx="1320" cy="1240" r="40" fill="#C8B9A5"/>
+  <circle cx="1320" cy="1240" r="12"/>
+  <path d="M1320 1182 C1450 1190 1470 1320 1360 1348" fill="none" stroke="#6A5C4B" stroke-width="4"/>
+</g>
+<g opacity=".24" fill="none" stroke="#5E5448" stroke-width="2">
+  <path d="M110 1000 C280 930 500 930 710 1000"/>
+  <path d="M104 1037 C280 968 510 968 730 1037"/>
+  <path d="M120 1076 C300 1014 520 1014 690 1076"/>
+</g>
+  <rect width="1600" height="2000" fill="url(#shade)" opacity=".72"/>
+  <rect width="1600" height="2000" filter="url(#grain)" opacity="0.25"/>
+  </g>
+  <g opacity="0.4" fill="#161616" font-family="Arial, Helvetica, sans-serif">
+    <line x1="48" y1="1938" x2="1552" y2="1938" stroke="#161616" stroke-opacity=".28"/>
+    <text x="48" y="1966" font-size="13" letter-spacing="2.6">TRADICAO SAPATEIRO</text>
+    <text x="1552" y="1966" font-size="13" letter-spacing="2.6" text-anchor="end">DOM ARTIGIANO</text>
+  </g>
+</svg>

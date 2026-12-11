@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM ARTIGIANO — Sapataria artesanal sob medida</title>
+  <meta name="description" content="Sapatos artesanais sob medida, criados um a um por um mestre sapateiro italiano. Atendimento online e entrega para todo o Brasil.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#inicio" aria-label="DOM ARTIGIANO — início">DOM ARTIGIANO</a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#tradicao">Tradição</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#processo">Processo</a>
+        <a href="#modelos">Categorias</a>
+        <a href="#couros">Couros</a>
+        <a href="#exoticos">Exóticos</a>
+        <a href="#showroom">Showroom</a>
+        <a href="#detalhes">Detalhes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-toggle__label">Menu</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav" aria-label="Navegação mobile">
+        <a href="#tradicao">Tradição</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#processo">Processo</a>
+        <a href="#modelos">Categorias</a>
+        <a href="#couros">Couros</a>
+        <a href="#exoticos">Exóticos</a>
+        <a href="#showroom">Showroom</a>
+        <a href="#detalhes">Detalhes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <p class="lemma">Dalle mani ai piedi</p>
+        <p class="small-line">Atendimento online · Todo o Brasil</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         HERO
+    ==================================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Sapataria artesanal bespoke</p>
+        <h1 class="hero-title" id="hero-title">Dalle mani ai piedi.</h1>
+        <p class="hero-subtitle">Das mãos de um shoemaker italiano para os seus pés.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#contato">Criar meu sapato</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRADIÇÃO
+    ==================================================================== -->
+    <section class="section tradition" id="tradicao" aria-labelledby="tradicao-title">
+      <div class="container grid-12">
+        <figure class="media media--portrait media--mask tradition-media reveal reveal--mask">
+          <img src="assets/img/tradicao-shoemaker.jpg" width="1512" height="1890" alt="Mestre sapateiro trabalhando em uma forma de madeira e couro sobre a bancada do ateliê." data-layer="IMG 03 - tradicao-shoemaker" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="tradition-copy">
+          <p class="eyebrow reveal">A tradição</p>
+          <p class="lemma lemma--small reveal">Dalle mani ai piedi</p>
+          <h2 class="h2 reveal" id="tradicao-title">Das mesmas mãos, do primeiro corte ao último ponto.</h2>
+          <p class="body-copy reveal">Cada par é feito por um shoemaker italiano, herdeiro de um ofício passado de geração em geração. Do primeiro corte do couro ao acabamento final, todo o processo é feito pelas mesmas mãos, sem pressa e sem atalhos. É assim que cada detalhe ganha precisão, e cada sapato, alma.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MATERIAIS
+    ==================================================================== -->
+    <section class="section section--offwhite materials" id="materiais" aria-labelledby="materiais-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Excelência</p>
+          <h2 class="h2 reveal" id="materiais-title">O que não se vê é o que faz a diferença.</h2>
+          <p class="section-head__copy reveal">Três escolhas técnicas que transformam conforto, durabilidade e segurança.</p>
+        </header>
+
+        <div class="material-list">
+          <article class="material-row">
+            <figure class="material-media media media--portrait media--mask reveal reveal--mask" data-cursor="view">
+              <img src="assets/img/material-palmilha.jpg" width="1512" height="1890" alt="Palmilha de dupla densidade com as camadas verde e vermelha." data-layer="IMG 04 - material-palmilha" loading="lazy" decoding="async">
+            </figure>
+            <div class="material-copy">
+              <span class="pill reveal">Exclusivo DOM ARTIGIANO</span>
+              <h3 class="h3 reveal">Palmilha de Dupla Densidade</h3>
+              <p class="body-copy reveal">Uma tecnologia que só nós temos. A camada verde, em contato direto com o pé, usa a mesma espuma dos travesseiros de alto padrão: macia a ponto de dar a sensação de pisar em nuvens, mesmo em um sapato social. Abaixo dela, a camada vermelha, mais firme e da mesma família das espumas de colchões ortopédicos, sustenta o encaixe e impede que a palmilha se deforme com o uso diário.</p>
+            </div>
+          </article>
+
+          <article class="material-row material-row--reverse">
+            <figure class="material-media media media--portrait media--mask reveal reveal--mask" data-cursor="view">
+              <img src="assets/img/material-forro.jpg" width="1512" height="1890" alt="Interior de um sapato forrado em baby cow, com costuras delicadas." data-layer="IMG 05 - material-forro" loading="lazy" decoding="async">
+            </figure>
+            <div class="material-copy">
+              <h3 class="h3 reveal">Forro em Baby Cow</h3>
+              <p class="body-copy reveal">Todo o interior é forrado em baby cow, naturalmente mais macio, respirável e antibacteriano. Ele ajuda a controlar a transpiração e mantém os pés secos e confortáveis, mesmo nas jornadas mais longas.</p>
+              <ul class="mini-attrs reveal" aria-label="Características do forro">
+                <li>Macio</li>
+                <li>Respirável</li>
+                <li>Antibacteriano</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="material-row">
+            <figure class="material-media media media--portrait media--mask reveal reveal--mask" data-cursor="view">
+              <img src="assets/img/material-sola.jpg" width="1512" height="1890" alt="Sola alemã com TPU injetado, mostrando a borracha integrada e o desenho antiderrapante." data-layer="IMG 06 - material-sola" loading="lazy" decoding="async">
+            </figure>
+            <div class="material-copy">
+              <h3 class="h3 reveal">Sola Alemã com TPU Injetado</h3>
+              <p class="body-copy reveal">A sola alemã é escavada e recebe borracha TPU injetada diretamente em seu interior. Ela não é colada: passa a fazer parte da sola. O resultado é aderência antiderrapante e uma durabilidade em que a borracha nunca se solta.</p>
+              <ul class="mini-attrs reveal" aria-label="Características da sola">
+                <li>Antiderrapante</li>
+                <li>Integrada</li>
+                <li>Durável</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROCESSO
+    ==================================================================== -->
+    <section class="section process" id="processo" aria-labelledby="processo-title">
+      <div class="container process-grid">
+        <div class="process-intro">
+          <div class="process-sticky">
+            <p class="eyebrow reveal">O processo</p>
+            <h2 class="h2 reveal" id="processo-title">Seu sapato, em cinco etapas.</h2>
+            <p class="body-copy reveal">Um processo pensado para ser simples para você e minucioso para nós.</p>
+          </div>
+        </div>
+
+        <div class="process-timeline" id="process-timeline">
+          <div class="timeline-rail" aria-hidden="true"><span class="timeline-progress" id="timeline-progress"></span></div>
+
+          <article class="process-step reveal" data-step="1">
+            <div class="process-step__body">
+              <h3 class="h3">Categoria</h3>
+              <p>Escolha entre seis estilos clássicos, do mais casual ao mais formal.</p>
+              <a class="text-link" href="#modelos">Ver opções</a>
+            </div>
+          </article>
+
+          <article class="process-step reveal" data-step="2">
+            <div class="process-step__body">
+              <h3 class="h3">Couro</h3>
+              <p>Três couros tradicionais ou oito exóticos, em diversas cores.</p>
+              <a class="text-link" href="#couros">Ver opções</a>
+            </div>
+          </article>
+
+          <article class="process-step reveal" data-step="3">
+            <div class="process-step__body">
+              <h3 class="h3">Acabamento</h3>
+              <p>Baby cow liso ou trançado à mão (Tressê).</p>
+              <a class="text-link" href="#detalhes">Ver opções</a>
+            </div>
+          </article>
+
+          <article class="process-step reveal" data-step="4">
+            <div class="process-step__body">
+              <h3 class="h3">Solado e detalhes</h3>
+              <p>Solado em couro ou EVA, e personalizações de detalhes conforme a categoria.</p>
+              <a class="text-link" href="#detalhes">Ver opções</a>
+            </div>
+          </article>
+
+          <article class="process-step process-step--last reveal" data-step="5">
+            <div class="process-step__body">
+              <h3 class="h3">A sua forma</h3>
+              <p>Você nos envia suas medidas e criamos no ateliê uma forma com o tamanho exato do seu pé. Ela é feita uma única vez e fica guardada conosco: nos próximos pedidos, é como se o seu pé já estivesse aqui.</p>
+              <a class="text-link" href="#contato">Falar com o ateliê</a>
+            </div>
+
+            <div class="process-card reveal">
+              <figure class="process-card__media">
+                <img src="assets/img/forma-correta.jpg" alt="Forma de madeira esculpida à mão para o molde exclusivo de um pé." data-layer="IMG 07 - forma-correta" loading="lazy" decoding="async">
+              </figure>
+              <div class="process-card__copy">
+                <h3 class="h3">Forma exclusiva</h3>
+                <p>Um investimento único, para todos os seus próximos pares.</p>
+                <button class="btn btn--secondary btn--small" type="button" data-open-modal>Como tirar minhas medidas</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CATEGORIAS
+    ==================================================================== -->
+    <section class="section section--offwhite models" id="modelos" aria-labelledby="modelos-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">As categorias</p>
+            <h2 class="h2 reveal" id="modelos-title">Seis clássicos. Infinitas versões.</h2>
+          </div>
+          <div class="carousel-controls reveal">
+            <button class="circle-btn" type="button" id="model-prev" aria-label="Categorias anteriores">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="circle-btn" type="button" id="model-next" aria-label="Próximas categorias">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </header>
+      </div>
+
+      <div class="carousel-wrap">
+        <div class="model-track" id="model-track" tabindex="0" aria-label="Carrossel de categorias. Arraste ou use as setas.">
+          <article class="model-card" data-model-index="0">
+            <figure class="model-card__media">
+              <img src="assets/img/modelo-loafer.jpg" width="800" height="1000" alt="Loafer artesanal em couro." data-layer="IMG 16 - modelo-loafer" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Loafer</h3>
+              <p class="model-occasion">Elegância sem cadarço, do casual ao social leve.</p>
+              <ul class="tag-list" aria-label="Compatibilidades do Loafer">
+                <li>Solado couro</li><li>Solado EVA</li><li>Bridão</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="model-card" data-model-index="1">
+            <figure class="model-card__media">
+              <img src="assets/img/modelo-derby.jpg" width="800" height="1000" alt="Derby artesanal em couro." data-layer="IMG 17 - modelo-derby" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Derby</h3>
+              <p class="model-occasion">Versátil e confortável, transita do escritório ao fim de semana.</p>
+              <ul class="tag-list" aria-label="Compatibilidades do Derby">
+                <li>Solado couro</li><li>Solado EVA</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="model-card" data-model-index="2">
+            <figure class="model-card__media">
+              <img src="assets/img/modelo-oxford.jpg" width="800" height="1000" alt="Oxford artesanal em couro." data-layer="IMG 18 - modelo-oxford" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Oxford</h3>
+              <p class="model-occasion">O mais formal dos clássicos, para ternos e grandes ocasiões.</p>
+              <ul class="tag-list" aria-label="Compatibilidades do Oxford">
+                <li>Solado couro</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="model-card" data-model-index="3">
+            <figure class="model-card__media">
+              <img src="assets/img/modelo-wholecut.jpg" width="800" height="1000" alt="Wholecut artesanal feito de uma única peça de couro." data-layer="IMG 19 - modelo-wholecut" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Wholecut</h3>
+              <p class="model-occasion">Feito de uma única peça de couro: minimalismo e sofisticação máxima.</p>
+              <ul class="tag-list" aria-label="Compatibilidades do Wholecut">
+                <li>Solado couro</li><li>Solado EVA</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="model-card" data-model-index="4">
+            <figure class="model-card__media">
+              <img src="assets/img/categoria-monkstrap.jpg" width="800" height="1000" alt="Single e Double Monk Strap artesanais em couro, com fivelas no lugar do cadarço." data-layer="IMG 20 - categoria-monkstrap" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Monk Strap</h3>
+              <p class="model-occasion">Fivelas no lugar do cadarço, com personalidade e refinamento, nos modelos Single Monk Strap e Double Monk Strap.</p>
+              <ul class="tag-list" aria-label="Compatibilidades do Monk Strap">
+                <li>Solado couro</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="model-card" data-model-index="5">
+            <figure class="model-card__media">
+              <img src="assets/img/modelo-chelsea.jpg" width="800" height="1000" alt="Bota Chelsea artesanal em couro com elástico lateral." data-layer="IMG 21 - modelo-chelsea" loading="lazy" decoding="async">
+            </figure>
+            <div class="model-card__copy">
+              <h3 class="h3">Bota Chelsea</h3>
+              <p class="model-occasion">Elástico lateral, praticidade e estilo para o dia a dia.</p>
+              <ul class="tag-list" aria-label="Compatibilidades da Bota Chelsea">
+                <li>Solado couro</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="small-note reveal">Cada estilo tem variações de detalhes, apresentadas durante o atendimento.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COUROS TRADICIONAIS
+    ==================================================================== -->
+    <section class="section leathers" id="couros" aria-labelledby="couros-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Os couros</p>
+          <h2 class="h2 reveal" id="couros-title">Três texturas, uma escolha pessoal.</h2>
+          <p class="section-head__copy reveal">Escolha o couro e clique nas cores para ver cada tom na textura real.</p>
+        </header>
+
+        <div class="leather-tabs-wrap reveal">
+          <div class="leather-tabs" role="tablist" aria-label="Tipos de couro">
+            <button class="leather-tab is-active" id="tab-nobuck" type="button" role="tab" aria-selected="true" aria-controls="leather-panel" data-leather="nobuck">Nobuck</button>
+            <button class="leather-tab" id="tab-floater" type="button" role="tab" aria-selected="false" aria-controls="leather-panel" data-leather="floater" tabindex="-1">Floater</button>
+            <button class="leather-tab" id="tab-cromo" type="button" role="tab" aria-selected="false" aria-controls="leather-panel" data-leather="cromo" tabindex="-1">Cromo Alemão</button>
+            <span class="leather-tab__line" id="leather-tab-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="leather-panel reveal" id="leather-panel" role="tabpanel" aria-labelledby="tab-nobuck">
+          <div class="leather-grid">
+            <div class="leather-viewer-wrap">
+              <button class="leather-viewer" id="leather-viewer" type="button" data-cursor="view" aria-label="Ver textura do couro Nobuck na cor Preto">
+                <img class="leather-viewer__img" id="leather-texture" src="assets/img/couro-nobuck-base.jpg" alt="Textura de couro Nobuck na cor Preto." data-layer="IMG 22 - couro-nobuck-base" loading="lazy" decoding="async">
+                <span class="leather-viewer__tint" id="leather-tint" aria-hidden="true"></span>
+                <span class="leather-viewer__sheen" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="leather-info" id="leather-info">
+              <p class="eyebrow">Couro tradicional</p>
+              <h3 class="h3" id="leather-name">Nobuck</h3>
+              <p class="body-copy" id="leather-description">Toque aveludado e aspecto fosco. Sofisticado e acolhedor, ideal para visuais mais descontraídos.</p>
+              <ul class="feature-list" id="leather-features" aria-label="Características do couro Nobuck">
+                <li>Aveludado</li><li>Fosco</li><li>Macio ao toque</li>
+              </ul>
+              <div class="swatch-head">
+                <span>Cores disponíveis (<span id="leather-color-count">10</span>)</span>
+                <span class="swatch-head__line" aria-hidden="true"></span>
+              </div>
+              <div class="swatches" id="leather-swatches" role="group" aria-label="Cores disponíveis para Nobuck"></div>
+              <p class="selected-color" id="selected-color">Preto</p>
+            </div>
+          </div>
+
+          <p class="small-note leather-disclaimer">As cores podem variar levemente conforme a tela. Amostras reais são apresentadas durante o atendimento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COUROS EXÓTICOS
+    ==================================================================== -->
+    <div class="tone-break" aria-hidden="true"></div>
+    <section class="section exotic" id="exoticos" aria-labelledby="exoticos-title">
+      <div class="container">
+        <header class="section-head section-head--center section-head--dark">
+          <p class="eyebrow eyebrow--light reveal">Coleção exótica</p>
+          <h2 class="h2 reveal" id="exoticos-title">Raros por natureza.</h2>
+          <p class="section-head__copy reveal">Texturas únicas, selecionadas para quem busca o extraordinário.</p>
+        </header>
+
+        <div class="exotic-grid" id="exotic-grid">
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Tubarão" data-caption="Tubarão — Coleção exótica">
+            <img src="assets/img/exotico-tubarao.jpg" alt="Textura de couro exótico de tubarão em tom quase preto." data-layer="IMG 25 - exotico-tubarao" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Tubarão</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Crocodilo" data-caption="Crocodilo — Coleção exótica">
+            <img src="assets/img/exotico-crocodilo.jpg" alt="Textura de couro exótico de crocodilo em tom quase preto." data-layer="IMG 26 - exotico-crocodilo" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Crocodilo</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Pirarucu" data-caption="Pirarucu — Coleção exótica">
+            <img src="assets/img/exotico-pirarucu.jpg" alt="Textura de couro exótico de pirarucu em tom marrom-acobreado." data-layer="IMG 27 - exotico-pirarucu" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Pirarucu</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Lagarto" data-caption="Lagarto — Coleção exótica">
+            <img src="assets/img/exotico-lagarto.jpg" alt="Textura de couro exótico de lagarto em tom marrom-dourado." data-layer="IMG 28 - exotico-lagarto" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Lagarto</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Canguru" data-caption="Canguru — Coleção exótica">
+            <img src="assets/img/exotico-canguru.jpg" alt="Textura de couro exótico de canguru em tom caramelo." data-layer="IMG 29 - exotico-canguru" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Canguru</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Raia" data-caption="Raia — Coleção exótica">
+            <img src="assets/img/exotico-raia.jpg" alt="Textura de couro exótico de raia em tom preto." data-layer="IMG 30 - exotico-raia" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Raia</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Avestruz" data-caption="Avestruz — Coleção exótica">
+            <img src="assets/img/exotico-avestruz.jpg" alt="Textura de couro exótico de avestruz em tom areia." data-layer="IMG 31 - exotico-avestruz" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Avestruz</span>
+          </button>
+          <button class="exotic-card reveal" type="button" data-cursor="view" data-name="Python" data-caption="Python — Coleção exótica">
+            <img src="assets/img/exotico-piton.jpg" alt="Textura de couro exótico de python em tom ameixa." data-layer="IMG 32 - exotico-piton" loading="lazy" decoding="async">
+            <span class="exotic-card__shade" aria-hidden="true"></span>
+            <span class="exotic-card__name">Python</span>
+          </button>
+        </div>
+
+        <p class="exotic-note reveal">Disponíveis sob consulta.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PERSONALIZAÇÕES
+    ==================================================================== -->
+    <section class="section custom" id="detalhes" aria-labelledby="detalhes-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Os detalhes</p>
+          <h2 class="h2 reveal" id="detalhes-title">Personalizações para o seu sapato.</h2>
+        </header>
+
+        <article class="custom-block">
+          <div class="custom-intro reveal">
+            <h3 class="h3">Acabamento</h3>
+            <p>Como o couro é trabalhado na superfície do sapato.</p>
+            <span class="pill pill--solid">Disponível para: Todas as categorias</span>
+          </div>
+          <div class="option-row">
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/acabamento-liso.jpg" alt="Detalhe do acabamento Baby Cow Liso em couro." data-layer="IMG 33 - acabamento-liso" loading="lazy" decoding="async">
+              </figure>
+              <h4>Baby Cow Liso</h4>
+              <p>Superfície uniforme e elegante.</p>
+            </article>
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/acabamento-trancado.jpg" alt="Detalhe do acabamento Tressê em couro entrelaçado à mão." data-layer="IMG 34 - acabamento-trancado" loading="lazy" decoding="async">
+              </figure>
+              <h4>Tressê</h4>
+              <p>Couro entrelaçado à mão.</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="custom-block">
+          <div class="custom-intro reveal">
+            <h3 class="h3">Solado</h3>
+            <p>A base que define o caráter do sapato.</p>
+            <ul class="availability-list">
+              <li>Solado em couro: disponível para todas categorias</li>
+              <li>Solado em EVA: disponível para Loafer, Derby e Wholecut</li>
+            </ul>
+          </div>
+          <div class="option-row">
+            <article class="option-card option-card--swatch reveal" data-option="couro-variante">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/couro-natural.jpg" alt="Sapato em couro natural, vista lateral." data-layer="IMG 35 - couro-variante" loading="lazy" decoding="async">
+              </figure>
+              <h4>Couro</h4>
+              <p>Natural ou preto. Clássico e formal.</p>
+              <div class="swatch-mini" role="group" aria-label="Variantes de couro">
+                <button class="swatch-mini__item is-active" type="button" data-tone="Natural" data-img="assets/img/couro-natural.jpg" data-alt="Sapato em couro natural, vista lateral." aria-label="Couro natural" aria-pressed="true"><span style="--swatch:#C8A27A"></span></button>
+                <button class="swatch-mini__item" type="button" data-tone="Preto" data-img="assets/img/couro-preto.jpg" data-alt="Sapato em couro preto, vista lateral." aria-label="Couro preto" aria-pressed="false"><span style="--swatch:#1A1A1A"></span></button>
+                <span class="swatch-mini__label">Natural</span>
+              </div>
+            </article>
+            <article class="option-card option-card--swatch reveal" data-option="eva-variante">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/eva-branco.jpg" alt="Sapato com solado EVA branco, vista lateral." data-layer="IMG 36 - eva-variante" loading="lazy" decoding="async">
+              </figure>
+              <h4>EVA</h4>
+              <p>Branco ou preto. Leve e contemporâneo.</p>
+              <div class="swatch-mini" role="group" aria-label="Variantes de EVA">
+                <button class="swatch-mini__item is-active" type="button" data-tone="Branco" data-img="assets/img/eva-branco.jpg" data-alt="Sapato com solado EVA branco, vista lateral." aria-label="EVA branco" aria-pressed="true"><span style="--swatch:#F4F4F2"></span></button>
+                <button class="swatch-mini__item" type="button" data-tone="Preto" data-img="assets/img/eva-preto.jpg" data-alt="Sapato com solado EVA preto, vista lateral." aria-label="EVA preto" aria-pressed="false"><span style="--swatch:#1A1A1A"></span></button>
+                <span class="swatch-mini__label">Branco</span>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="custom-block">
+          <div class="custom-intro reveal">
+            <h3 class="h3">Vira</h3>
+            <p>Detalhe lateral do solado em EVA.</p>
+            <span class="pill pill--solid">Disponível para: Loafer, Derby e Wholecut com solado EVA</span>
+          </div>
+          <div class="option-row">
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/vira-natural.jpg" alt="Detalhe da vira em EVA natural, vista lateral." data-layer="IMG 37 - vira-natural" loading="lazy" decoding="async">
+              </figure>
+              <h4>Natural</h4>
+              <p>Acabamento lateral do solado em EVA na cor natural.</p>
+            </article>
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/vira-preta.jpg" alt="Detalhe da vira em EVA preta, vista lateral." data-layer="IMG 38 - vira-preta" loading="lazy" decoding="async">
+              </figure>
+              <h4>Preto</h4>
+              <p>Acabamento lateral do solado em EVA na cor preta.</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="custom-block">
+          <div class="custom-intro reveal">
+            <h3 class="h3">Bridão</h3>
+            <p>O detalhe metálico ou em couro aplicado sobre o peito do sapato.</p>
+            <span class="pill pill--solid">Disponível exclusivamente para Loafer</span>
+          </div>
+          <div class="option-row option-row--five">
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/bridao-sem.jpg" alt="Loafer sem bridão, com o couro em sua forma mais limpa." data-layer="IMG 39 - bridao-sem" loading="lazy" decoding="async">
+              </figure>
+              <h4>Sem bridão</h4>
+              <p>O couro em sua forma mais limpa.</p>
+            </article>
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/bridao-couro.jpg" alt="Loafer com bridão em couro, mesmo material do cabedal." data-layer="IMG 40 - bridao-couro" loading="lazy" decoding="async">
+              </figure>
+              <h4>Couro</h4>
+              <p>Bridão no mesmo couro do cabedal, visual integrado.</p>
+            </article>
+            <article class="option-card reveal option-card--minimalista">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/bridao-minimalista.jpg" alt="Loafer com bridão minimalista de barra metálica discreta." data-layer="IMG 41 - bridao-minimalista" loading="lazy" decoding="async">
+              </figure>
+              <h4>Minimalista</h4>
+              <p>Barra metálica discreta.</p>
+            </article>
+            <article class="option-card reveal option-card--horsebit">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/bridao-horsebit.jpg" alt="Loafer com bridão horsebit, o clássico freio equestre." data-layer="IMG 42 - bridao-horsebit" loading="lazy" decoding="async">
+              </figure>
+              <h4>Horsebit</h4>
+              <p>O clássico freio equestre.</p>
+            </article>
+            <article class="option-card reveal">
+              <figure class="option-card__media" data-cursor="view">
+                <img src="assets/img/bridao-tassel.jpg" alt="Loafer com bridão tassel e pingentes em couro." data-layer="IMG 43 - bridao-tassel" loading="lazy" decoding="async">
+              </figure>
+              <h4>Tassel</h4>
+              <p>Pingentes em couro.</p>
+            </article>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SHOWROOM
+    ==================================================================== -->
+    <section class="section section--offwhite showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Showroom</p>
+            <h2 class="h2 reveal" id="showroom-title">Inspire-se em criações entregues aos nossos clientes.</h2>
+          </div>
+        </header>
+
+        <div class="showroom-carousel" id="showroom-carousel" aria-label="Showroom">
+          <div class="showroom-slides" id="showroom-slides">
+            <div class="showroom-slide">
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-01.jpg" alt="Loafer artesanal em Nobuck Capuccino com solado de couro natural." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-02.jpg" alt="Derby artesanal em Cromo Alemão Preto com solado de couro preto." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-03.jpg" alt="Oxford artesanal em Cromo Alemão New Brown com solado de couro natural." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-04.jpg" alt="Monk Strap artesanal em Floater Marinho com solado de couro preto." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal showroom-card--05">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-05.jpg" alt="Bota Chelsea artesanal em Nobuck Stone com solado EVA branco." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-06.jpg" alt="Wholecut artesanal em Cromo Alemão Burgundy com solado de couro preto." loading="lazy" decoding="async">
+                </figure>
+              </article>
+            </div>
+            <div class="showroom-slide">
+              <article class="showroom-card reveal showroom-card--07">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-07.jpg" alt="Loafer artesanal em Floater Off-white com solado EVA branco." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-08.jpg" alt="Derby artesanal em Nobuck Brown com solado de couro natural." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-09.jpg" alt="Oxford artesanal em Cromo Alemão Preto com solado de couro preto." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-10.jpg" alt="Monk Strap artesanal em Floater Verde Petróleo com solado de couro natural." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-11.jpg" alt="Bota Chelsea artesanal em Nobuck Preto com solado EVA preto." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-12.jpg" alt="Wholecut artesanal em Cromo Alemão Oceano com solado de couro natural." loading="lazy" decoding="async">
+                </figure>
+              </article>
+            </div>
+            <div class="showroom-slide">
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-13.jpg" alt="Loafer artesanal em couro exótico." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-14.jpg" alt="Derby artesanal em couro premium." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-15.jpg" alt="Oxford artesanal em Nobuck." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-16.jpg" alt="Monk Strap artesanal em Floater." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-17.jpg" alt="Bota Chelsea artesanal em couro." loading="lazy" decoding="async">
+                </figure>
+              </article>
+              <article class="showroom-card reveal">
+                <figure class="showroom-card__media">
+                  <img src="assets/img/showroom-18.jpg" alt="Wholecut artesanal em Cromo Alemão." loading="lazy" decoding="async">
+                </figure>
+              </article>
+            </div>
+          </div>
+          <nav class="showroom-nav" aria-label="Navegação do showroom">
+            <button class="showroom-btn showroom-btn--prev" aria-label="Slide anterior" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="showroom-dots" aria-label="Ir para slide"></div>
+            <button class="showroom-btn showroom-btn--next" aria-label="Próximo slide" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTATO
+    ==================================================================== -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow reveal">SEU PROJETO</p>
+          <h2 class="h2 reveal" id="contato-title">Vamos criar o seu.</h2>
+          <p class="body-copy reveal">Cada projeto é pensado e construído junto com você. Do modelo à cor, do couro ao solado e aos detalhes finais, cada escolha reflete o seu gosto e a sua personalidade.</p>
+          <p class="body-copy reveal">Vamos conversar sobre o seu.</p>
+          <p class="lemma lemma--contact reveal">Dalle mani ai piedi.</p>
+        </div>
+
+        <div class="contact-details reveal">
+          <div class="contact-block">
+            <p class="contact-label">ATENDIMENTO</p>
+            <p class="contact-value">Online, em todo o Brasil</p>
+          </div>
+          <div class="contact-block">
+            <p class="contact-label">SIGA-NOS</p>
+            <p class="contact-value"><a class="contact-email" href="https://www.instagram.com/dom.artigiano?gwpx=MWpwZHo5M3MwdHo4dw==" target="_blank" rel="noopener">@dom.artigiano</a></p>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn--secondary" type="button" data-open-modal>COMO TIRAR MINHAS MEDIDAS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">DOM ARTIGIANO</p>
+        <p class="lemma lemma--footer">Dalle mani ai piedi</p>
+      </div>
+      <nav class="footer-nav" aria-label="Links rápidos">
+        <a href="#tradicao">Tradição</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#processo">Processo</a>
+        <a href="#modelos">Categorias</a>
+        <a href="#couros">Couros</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+      <div class="footer-meta">
+        <a href="https://www.instagram.com/dom.artigiano?gwpx=MWpwZHo5M3MwdHo4dw==" target="_blank" rel="noopener">@dom.artigiano</a>
+        <p>Atendimento e entrega para todo o Brasil</p>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <p>© 2026 DOM ARTIGIANO. Todos os direitos reservados.</p>
+      <a class="footer-top" href="#inicio">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL — COMO TIRAR MINHAS MEDIDAS
+  ====================================================================== -->
+  <dialog class="measure-modal" id="measure-modal" aria-labelledby="measure-title">
+    <div class="measure-panel">
+      <div class="measure-progress" aria-hidden="true"><span id="measure-progress-bar"></span></div>
+      <button class="measure-close" type="button" id="measure-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="measure-scroll" id="measure-scroll">
+        <header class="measure-head">
+          <p class="eyebrow">Guia do ateliê</p>
+          <h2 class="h3" id="measure-title">Como tirar suas medidas</h2>
+          <p>Com essas medidas, criamos no ateliê a forma exata do seu pé. Ela fica guardada com a gente, então você só precisa medir uma única vez: nos próximos pedidos, seu pé já estará aqui.</p>
+        </header>
+
+        <div class="measure-intro">
+          <p>São etapas rápidas. Anote tudo em centímetros e meça os dois pés, porque é comum terem tamanhos um pouco diferentes.</p>
+        </div>
+
+        <section class="measure-section">
+          <h3>Posicionamento do pé</h3>
+          <p>Coloque uma folha de papel no chão e pise sobre ela, de forma que o pé inteiro caiba na folha. Fique em pé, com o peso distribuído normalmente nos dois pés. Peça para outra pessoa contornar seu pé com lápis ou caneta.</p>
+        </section>
+
+        <section class="measure-section measure-section--illustrated">
+          <div class="measure-section__copy">
+            <h3>1. Comprimento</h3>
+            <p>No desenho, meça do calcanhar até a ponta do dedo mais longo.</p>
+          </div>
+          <figure class="measure-section__media">
+            <img src="assets/img/comprimento.png" alt="Ilustração da medida de comprimento do pé." data-layer="IMG 10 - comprimento" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="measure-section measure-section--illustrated">
+          <div class="measure-section__copy">
+            <h3>2. Largura</h3>
+            <p>No desenho, meça de um lado ao outro na parte mais larga do pé, logo abaixo dos dedos.</p>
+          </div>
+          <figure class="measure-section__media">
+            <img src="assets/img/largura.png" alt="Ilustração da medida de largura do pé." data-layer="IMG 11 - largura" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="measure-section measure-section--illustrated">
+          <div class="measure-section__copy">
+            <h3>3. Circunferência do peito do pé</h3>
+            <p>O peito do pé é a parte mais alta, em cima do pé, entre os dedos e o tornozelo. Passe uma fita métrica de costura por baixo da sola e por cima desse ponto mais alto, dando a volta completa. Não puxe a fita: ela deve apenas encostar na pele. Anote o valor onde a fita se encontra.</p>
+          </div>
+          <figure class="measure-section__media">
+            <img src="assets/img/circunferência.jpeg" alt="Ilustração da medida de circunferência do peito do pé." data-layer="IMG 12 - circunferência" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="measure-section">
+          <h3>Envie para nós</h3>
+          <p>Anote todas as medidas na própria folha do contorno, tire uma foto e nos envie.</p>
+          <p>Ficou em dúvida em alguma medida? Envie mesmo assim. Nós conferimos tudo com você para que fique certinho.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       LIGHTBOX
+  ====================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
+    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Fechar visualização">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox__arrow lightbox__arrow--prev" type="button" id="lightbox-prev" aria-label="Imagem anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="lightbox__stage">
+      <div class="lightbox__media">
+        <img id="lightbox-img" src="" alt="">
+        <span class="lightbox__tint" id="lightbox-tint" aria-hidden="true"></span>
+        <span class="lightbox__sheen" id="lightbox-sheen" aria-hidden="true"></span>
+      </div>
+      <div class="lightbox__foot">
+        <p id="lightbox-caption"></p>
+        <span class="lightbox__count" id="lightbox-count"></span>
+      </div>
+    </div>
+    <button class="lightbox__arrow lightbox__arrow--next" type="button" id="lightbox-next" aria-label="Próxima imagem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

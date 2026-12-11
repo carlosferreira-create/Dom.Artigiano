@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8E1D6"/>
+      <stop offset=".54" stop-color="#D4C8B7"/>
+      <stop offset="1" stop-color="#E8E1D6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".28" cy=".2" r=".9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#111111" stop-opacity="0"/>
+      <stop offset="1" stop-color="#111111" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="31" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".36"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="softSmall" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="mono" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    
+  </defs>
+  <g filter="url(#mono)">
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g transform="translate(190 170)">
+  <text x="0" y="130" font-family="Georgia, serif" font-size="230" fill="#4F4336" opacity=".08">02</text>
+  <path d="M190 580 C168 502 178 416 227 363 C264 322 318 319 357 350 C402 386 420 441 458 472 C510 514 586 502 636 536 C676 563 676 608 641 631 C600 658 552 641 512 625 C467 607 430 628 390 641 C330 660 258 660 210 623 C194 611 193 596 190 580 Z" fill="#8B8175"/>
+<path d="M218 566 C198 496 206 430 244 385 C273 350 315 347 348 372 C384 400 402 451 436 484 C480 527 548 523 598 550 C628 568 626 596 602 609 C568 626 532 613 498 598 C456 580 422 597 384 612 C334 632 272 630 233 601 C221 592 220 579 218 566 Z" fill="#A19789" opacity=".52"/>  <g fill="none" stroke="#5D5042" stroke-width="3" opacity=".55">
+    <path d="M95 120 L95 730 L825 730"/>
+    <path d="M95 676 C240 660 520 668 825 676"/>
+    <path d="M84 610 L84 650 M106 610 L106 650"/>
+  </g>
+  <g transform="translate(615 200)" fill="none" stroke="#8B5A2B" stroke-width="3" opacity=".65">
+    <path d="M0 0 L75 75 M75 0 L0 75"/>
+  </g></g>
+  <rect width="1200" height="800" fill="url(#shade)" opacity=".72"/>
+  <rect width="1200" height="800" filter="url(#grain)" opacity="0.2"/>
+  </g>
+  <g opacity="0.4" fill="#161616" font-family="Arial, Helvetica, sans-serif">
+    <line x1="48" y1="738" x2="1152" y2="738" stroke="#161616" stroke-opacity=".28"/>
+    <text x="48" y="766" font-size="13" letter-spacing="2.6">MEDIDAS 02</text>
+    <text x="1152" y="766" font-size="13" letter-spacing="2.6" text-anchor="end">DOM ARTIGIANO</text>
+  </g>
+</svg>
