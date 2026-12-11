@@ -3365,15 +3365,41 @@ figure[data-cursor="view"] {
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 16px;
+    -webkit-scrollbar: none;
   }
+  .showroom-slides::-webkit-scrollbar { display: none; }
   .showroom-slide {
-    display: contents;
-  }
-  .showroom-card {
-    flex: 0 0 85vw;
+    flex: 0 0 100%;
     scroll-snap-align: start;
   }
+  .showroom-card {
+    flex: 0 0 92vw;
+    min-width: 0;
+    scroll-snap-align: start;
+    background: var(--offwhite);
+  }
+  .showroom-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .showroom-nav { display: none; }
+  /* Nota explicativa no mobile - só aparece em telas pequenas */
+  .showroom-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--coffee-60);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  .showroom-hint span { opacity: 0.6; }
+  .showroom-slides.is-scrolling .showroom-hint { opacity: 0; transition: opacity 0.3s; }
   .measure-grid { grid-template-columns: 1fr; }
   .measure-card { grid-template-rows: auto auto; }
 }
