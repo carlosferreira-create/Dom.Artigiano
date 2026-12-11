@@ -3356,20 +3356,24 @@ figure[data-cursor="view"] {
 /* Responsive */
 @media (max-width: 1024px) { .showroom-slide { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
-  .showroom-slide {
+  .showroom-slides {
     display: flex;
-    flex-direction: row;
+    flex-wrap: nowrap;
     gap: 16px;
     overflow-x: auto;
     padding-bottom: 8px;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
-    flex: 0 0 100%;
+    scroll-padding: 0 16px;
+  }
+  .showroom-slide {
+    display: contents;
   }
   .showroom-card {
     flex: 0 0 85vw;
     scroll-snap-align: start;
   }
+  .showroom-nav { display: none; }
   .measure-grid { grid-template-columns: 1fr; }
   .measure-card { grid-template-rows: auto auto; }
 }

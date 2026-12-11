@@ -800,10 +800,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     Showroom Carousel
+     Showroom Carousel (desktop only)
      ------------------------------------------------------------------------ */
   const carousel = document.getElementById('showroom-carousel');
-  if (carousel) {
+  if (carousel && window.innerWidth > 640) {
     const slides = carousel.querySelector('.showroom-slides');
     const dotsContainer = carousel.querySelector('.showroom-dots');
     const prevBtn = carousel.querySelector('.showroom-btn--prev');
