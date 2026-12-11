@@ -593,114 +593,20 @@
         </header>
 
         <div class="showroom-carousel" id="showroom-carousel" aria-label="Showroom">
-          <div class="showroom-slides" id="showroom-slides">
-            <div class="showroom-slide">
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-01.jpg" alt="Loafer artesanal em Nobuck Capuccino com solado de couro natural." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-02.jpg" alt="Derby artesanal em Cromo Alemão Preto com solado de couro preto." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-03.jpg" alt="Oxford artesanal em Cromo Alemão New Brown com solado de couro natural." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-04.jpg" alt="Monk Strap artesanal em Floater Marinho com solado de couro preto." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal showroom-card--05">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-05.jpg" alt="Bota Chelsea artesanal em Nobuck Stone com solado EVA branco." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-06.jpg" alt="Wholecut artesanal em Cromo Alemão Burgundy com solado de couro preto." loading="lazy" decoding="async">
-                </figure>
-              </article>
-            </div>
-            <div class="showroom-slide">
-              <article class="showroom-card reveal showroom-card--07">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-07.jpg" alt="Loafer artesanal em Floater Off-white com solado EVA branco." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-08.jpg" alt="Derby artesanal em Nobuck Brown com solado de couro natural." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-09.jpg" alt="Oxford artesanal em Cromo Alemão Preto com solado de couro preto." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-10.jpg" alt="Monk Strap artesanal em Floater Verde Petróleo com solado de couro natural." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-11.jpg" alt="Bota Chelsea artesanal em Nobuck Preto com solado EVA preto." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-12.jpg" alt="Wholecut artesanal em Cromo Alemão Oceano com solado de couro natural." loading="lazy" decoding="async">
-                </figure>
-              </article>
-            </div>
-            <div class="showroom-slide">
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-13.jpg" alt="Loafer artesanal em couro exótico." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-14.jpg" alt="Derby artesanal em couro premium." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-15.jpg" alt="Oxford artesanal em Nobuck." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-16.jpg" alt="Monk Strap artesanal em Floater." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-17.jpg" alt="Bota Chelsea artesanal em couro." loading="lazy" decoding="async">
-                </figure>
-              </article>
-              <article class="showroom-card reveal">
-                <figure class="showroom-card__media">
-                  <img src="assets/img/showroom-18.jpg" alt="Wholecut artesanal em Cromo Alemão." loading="lazy" decoding="async">
-                </figure>
-              </article>
-            </div>
-          </div>
-          <p class="showroom-hint" aria-hidden="true"><span>Arraste</span> para ver mais</p>
-          <nav class="showroom-nav" aria-label="Navegação do showroom">
-            <button class="showroom-btn showroom-btn--prev" aria-label="Slide anterior" type="button">
+          <div class="showroom-grid" id="showroom-grid" role="list"></div>
+
+          <nav class="showroom-nav" aria-label="Navegação do showroom" id="showroom-nav">
+            <button class="showroom-btn showroom-btn--prev" aria-label="Página anterior" type="button">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <div class="showroom-dots" aria-label="Ir para slide"></div>
-            <button class="showroom-btn showroom-btn--next" aria-label="Próximo slide" type="button">
+            <div class="showroom-dots" aria-label="Ir para página"></div>
+            <button class="showroom-btn showroom-btn--next" aria-label="Próxima página" type="button">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </nav>
+
+          <button class="showroom-loadmore" id="showroom-loadmore" type="button" hidden>Ver mais</button>
+          <p class="showroom-counter" id="showroom-counter" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -826,7 +732,56 @@
         </section>
       </div>
     </div>
-  </dialog>
+  <!-- =====================================================================
+     SHOWROOM DATA - 40 imagens, ajustável via variáveis abaixo
+  ====================================================================== -->
+  <script>
+    // Dados das imagens do showroom - URLs locais (substitua conforme necessário)
+    // Formato: mostra thumbnail na grade, 'data-full' opcional para versão grande no lightbox
+    const showroomImages = [
+      { thumb: 'showroom-01.jpg', alt: 'Loafer artesanal em Nobuck Capuccino com solado de couro natural.' },
+      { thumb: 'showroom-02.jpg', alt: 'Derby artesanal em Cromo Alemão Preto com solado de couro preto.' },
+      { thumb: 'showroom-03.jpg', alt: 'Oxford artesanal em Cromo Alemão New Brown com solado de couro natural.' },
+      { thumb: 'showroom-04.jpg', alt: 'Monk Strap artesanal em Floater Marinho com solado de couro preto.' },
+      { thumb: 'showroom-05.jpg', alt: 'Bota Chelsea artesanal em Nobuck Stone com solado EVA branco.' },
+      { thumb: 'showroom-06.jpg', alt: 'Wholecut artesanal em Cromo Alemão Burgundy com solado de couro preto.' },
+      { thumb: 'showroom-07.jpg', alt: 'Loafer artesanal em Floater Off-white com solado EVA branco.' },
+      { thumb: 'showroom-08.jpg', alt: 'Derby artesanal em Nobuck Brown com solado de couro natural.' },
+      { thumb: 'showroom-09.jpg', alt: 'Oxford artesanal em Cromo Alemão Preto com solado de couro preto.' },
+      { thumb: 'showroom-10.jpg', alt: 'Monk Strap artesanal em Floater Verde Petróleo com solado de couro natural.' },
+      { thumb: 'showroom-11.jpg', alt: 'Bota Chelsea artesanal em Nobuck Preto com solado EVA preto.' },
+      { thumb: 'showroom-12.jpg', alt: 'Wholecut artesanal em Cromo Alemão Oceano com solado de couro natural.' },
+      { thumb: 'showroom-13.jpg', alt: 'Loafer artesanal em couro exótico.' },
+      { thumb: 'showroom-14.jpg', alt: 'Derby artesanal em couro premium.' },
+      { thumb: 'showroom-15.jpg', alt: 'Oxford artesanal em Nobuck.' },
+      { thumb: 'showroom-16.jpg', alt: 'Monk Strap artesanal em Floater.' },
+      { thumb: 'showroom-17.jpg', alt: 'Bota Chelsea artesanal em couro.' },
+      { thumb: 'showroom-18.jpg', alt: 'Wholecut artesanal em Cromo Alemão.' },
+      // Imagens 19-40 (próximas a serem adicionadas)
+      { thumb: 'showroom-19.jpg', alt: 'Próxima imagem 19.' },
+      { thumb: 'showroom-20.jpg', alt: 'Próxima imagem 20.' },
+      { thumb: 'showroom-21.jpg', alt: 'Próxima imagem 21.' },
+      { thumb: 'showroom-22.jpg', alt: 'Próxima imagem 22.' },
+      { thumb: 'showroom-23.jpg', alt: 'Próxima imagem 23.' },
+      { thumb: 'showroom-24.jpg', alt: 'Próxima imagem 24.' },
+      { thumb: 'showroom-25.jpg', alt: 'Próxima imagem 25.' },
+      { thumb: 'showroom-26.jpg', alt: 'Próxima imagem 26.' },
+      { thumb: 'showroom-27.jpg', alt: 'Próxima imagem 27.' },
+      { thumb: 'showroom-28.jpg', alt: 'Próxima imagem 28.' },
+      { thumb: 'showroom-29.jpg', alt: 'Próxima imagem 29.' },
+      { thumb: 'showroom-30.jpg', alt: 'Próxima imagem 30.' },
+      { thumb: 'showroom-31.jpg', alt: 'Próxima imagem 31.' },
+      { thumb: 'showroom-32.jpg', alt: 'Próxima imagem 32.' },
+      { thumb: 'showroom-33.jpg', alt: 'Próxima imagem 33.' },
+      { thumb: 'showroom-34.jpg', alt: 'Próxima imagem 34.' },
+      { thumb: 'showroom-35.jpg', alt: 'Próxima imagem 35.' },
+      { thumb: 'showroom-36.jpg', alt: 'Próxima imagem 36.' },
+      { thumb: 'showroom-37.jpg', alt: 'Próxima imagem 37.' },
+      { thumb: 'showroom-38.jpg', alt: 'Próxima imagem 38.' },
+      { thumb: 'showroom-39.jpg', alt: 'Próxima imagem 39.' },
+      { thumb: 'showroom-40.jpg', alt: 'Próxima imagem 40.' }
+    ];
+  </script>
 
   <!-- =====================================================================
        LIGHTBOX

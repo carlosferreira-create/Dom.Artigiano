@@ -800,42 +800,205 @@
   });
 
   /* ------------------------------------------------------------------------
-     Showroom Carousel (desktop only)
+     Showroom 40 imagens — Desktop carousel + Mobile "Ver mais" + Lightbox
      ------------------------------------------------------------------------ */
-  const carousel = document.getElementById('showroom-carousel');
-  if (carousel && window.innerWidth > 640) {
-    const slides = carousel.querySelector('.showroom-slides');
-    const dotsContainer = carousel.querySelector('.showroom-dots');
-    const prevBtn = carousel.querySelector('.showroom-btn--prev');
-    const nextBtn = carousel.querySelector('.showroom-btn--next');
-    const slideEls = [...slides.querySelectorAll('.showroom-slide')];
-    let current = 0;
+  (function() {
+    // Configurações (ajustáveis via :root no CSS ou aqui)
+    const DESKTOP_POR_PAGINA = 10;   // 5 colunas × 2 linhas
+    const MOBILE_INICIAL = 6;        // 3×2
+    const MOBILE_INCREMENTO = 6;     // sempre par
 
-    // Create dots
-    slideEls.forEach((_, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'showroom-dot' + (i === 0 ? ' is-active' : '');
-      btn.setAttribute('aria-label', `Slide ${i + 1}`);
-      btn.addEventListener('click', () => goTo(i));
-      dotsContainer.appendChild(btn);
-    });
-    const dots = [...dotsContainer.querySelectorAll('.showroom-dot')];
+    const grid = document.getElementById('showroom-grid');
+    const carousel = document.getElementById('showroom-carousel');
+    const nav = document.getElementById('showroom-nav');
+    const loadMoreBtn = document.getElementById('showroom-loadmore');
+    const counterEl = document.getElementById('showroom-counter');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxCounter = document.getElementById('lightbox-count');
 
-    function goTo(i) {
-      current = (i + slideEls.length) % slideEls.length;
-      slides.scrollTo({ left: slides.clientWidth * current, behavior: 'smooth' });
-      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === current));
-    }
-    prevBtn?.addEventListener('click', () => goTo(current - 1));
-    nextBtn?.addEventListener('click', () => goTo(current + 1));
-    slides.addEventListener('scroll', () => {
-      const idx = Math.round(slides.scrollLeft / slides.clientWidth);
-      if (idx !== current) {
-        current = idx;
-        dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    if (!grid || !showroomImages || !showroomImages.length) return;
+
+    const total = showroomImages.length;
+    let isDesktop = window.innerWidth > 640;
+
+    // ---- 1) Build grid (lazy) ----
+    function buildGrid(count) {
+      grid.innerHTML = '';
+      for (let i = 0; i < Math.min(count, total); i++) {
+        const img = showroomImages[i];
+        const card = document.createElement('article');
+        card.className = 'showroom-card reveal';
+        card.setAttribute('role', 'listitem');
+        card.dataset.index = i;
+        card.innerHTML = `
+          <figure class="showroom-card__media">
+            <img src="assets/img/${img.thumb}" alt="${img.alt}" loading="lazy" decoding="async">
+          </figure>
+        `;
+        // Click → lightbox
+        card.addEventListener('click', () => openLightbox(i));
+        grid.appendChild(card);
       }
-    }, { passive: true });
-  }
+    }
+
+    // ---- 2) Desktop: paginated carousel (10 per page) ----
+    let currentPage = 0;
+    let totalPages = Math.ceil(total / DESKTOP_POR_PAGINA);
+
+    function updateDesktop() {
+      if (!isDesktop) return;
+      const start = currentPage * DESKTOP_POR_PAGINA;
+      const end = Math.min(start + DESKTOP_POR_PAGINA, total);
+      buildGrid(end); // show all up to end, but we'll hide via scroll
+      // Actually on desktop we want to show only current page
+      // Better: build full grid but use scroll-snap on .showroom-grid
+      // For simplicity: rebuild grid with only current page items
+      const pageItems = showroomImages.slice(start, end);
+      grid.innerHTML = '';
+      pageItems.forEach((img, i) => {
+        const idx = start + i;
+        const card = document.createElement('article');
+        card.className = 'showroom-card reveal';
+        card.dataset.index = idx;
+        card.innerHTML = `<figure class="showroom-card__media"><img src="assets/img/${img.thumb}" alt="${img.alt}" loading="lazy" decoding="async"></figure>`;
+        card.addEventListener('click', () => openLightbox(idx));
+        grid.appendChild(card);
+      });
+      updateDots();
+      updateNavButtons();
+      updateCounterDesktop();
+    }
+
+    // Dots
+    function updateDots() {
+      const dotsContainer = carousel.querySelector('.showroom-dots');
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'showroom-dot' + (i === currentPage ? ' is-active' : '');
+        btn.setAttribute('aria-label', `Página ${i + 1}`);
+        btn.addEventListener('click', () => goToPage(i));
+        dotsContainer.appendChild(btn);
+      }
+    }
+
+    function goToPage(i) {
+      currentPage = (i + totalPages) % totalPages;
+      updateDesktop();
+    }
+
+    function updateNavButtons() {
+      const prevBtn = carousel.querySelector('.showroom-btn--prev');
+      const nextBtn = carousel.querySelector('.showroom-btn--next');
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === totalPages - 1;
+    }
+
+    function updateCounterDesktop() {
+      if (counterEl) {
+        const start = currentPage * DESKTOP_POR_PAGINA + 1;
+        const end = Math.min((currentPage + 1) * DESKTOP_POR_PAGINA, total);
+        counterEl.textContent = `Exibindo ${start}–${end} de ${total}`;
+      }
+    }
+
+    // ---- 3) Mobile: incremental load ----
+    let mobileShown = MOBILE_INICIAL;
+
+    function updateMobile() {
+      if (isDesktop) return;
+      buildGrid(mobileShown);
+      updateCounterMobile();
+      loadMoreBtn.hidden = mobileShown >= total;
+      if (mobileShown >= total) loadMoreBtn.remove();
+    }
+
+    function updateCounterMobile() {
+      if (counterEl) counterEl.textContent = `Exibindo ${Math.min(mobileShown, total)} de ${total}`;
+    }
+
+    loadMoreBtn?.addEventListener('click', () => {
+      mobileShown = Math.min(mobileShown + MOBILE_INCREMENTO, total);
+      updateMobile();
+    });
+
+    // ---- 4) Lightbox (todas as 40 imagens) ----
+    let lightboxIndex = 0;
+
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      const img = showroomImages[idx];
+      lightboxImg.src = `assets/img/${img.thumb}`;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      updateLightboxCounter();
+      document.addEventListener('keydown', onKeydown);
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeydown);
+    }
+
+    function navigateLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + total) % total;
+      const img = showroomImages[lightboxIndex];
+      lightboxImg.src = `assets/img/${img.thumb}`;
+      lightboxImg.alt = img.alt;
+      updateLightboxCounter();
+    }
+
+    function updateLightboxCounter() {
+      if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${total}`;
+    }
+
+    function onKeydown(e) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      else if (e.key === 'ArrowRight') navigateLightbox(1);
+    }
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightboxPrev?.addEventListener('click', () => navigateLightbox(-1));
+    lightboxNext?.addEventListener('click', () => navigateLightbox(1));
+    lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    // ---- 5) Responsive switch ----
+    function handleResize() {
+      const wasDesktop = isDesktop;
+      isDesktop = window.innerWidth > 640;
+      if (wasDesktop !== isDesktop) {
+        if (isDesktop) {
+          currentPage = 0;
+          updateDesktop();
+          nav.style.display = 'flex';
+          loadMoreBtn.hidden = true;
+        } else {
+          mobileShown = MOBILE_INICIAL;
+          updateMobile();
+          nav.style.display = 'none';
+          loadMoreBtn.hidden = false;
+        }
+      }
+    }
+    window.addEventListener('resize', handleResize);
+
+    // ---- Initial ----
+    if (isDesktop) {
+      updateDesktop();
+      loadMoreBtn.hidden = true;
+    } else {
+      updateMobile();
+      nav.style.display = 'none';
+    }
+  })();
 
   /* ------------------------------------------------------------------------
      Initial calculations after fonts load
