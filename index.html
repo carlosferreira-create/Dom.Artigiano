@@ -783,6 +783,17 @@
     ];
   </script>
 
+  <!-- WORKAROUND: triggerReveal inline (ignora cache Vercel) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach((el, i) => {
+        el.style.transitionDelay = (i * 0.05) + 's';
+        el.classList.add('is-visible');
+      });
+    });
+  </script>
+
   <!-- =====================================================================
        LIGHTBOX
   ====================================================================== -->
