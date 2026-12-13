@@ -635,7 +635,7 @@
   };
 
   const closeLightbox = () => {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox) return;
     lightbox.hidden = true;
     body.classList.remove('no-scroll');
     if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
